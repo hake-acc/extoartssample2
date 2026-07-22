@@ -1,7 +1,6 @@
 {
   "framework": null,
   "installCommand": "pnpm install",
-  "buildCommand": "pnpm --filter @workspace/extoarts run build",
-  "outputDirectory": "public",
+  "buildCommand": "bash build-vercel.sh",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
