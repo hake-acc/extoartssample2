@@ -1,7 +1,18 @@
 import { useState } from 'react';
 import { Menu, X, ArrowRight, CheckCircle, Star, Clock, DollarSign, MessageSquare, Shield, Users, Zap } from 'lucide-react';
 
-const NAV_LINKS = ['Home', 'Services', 'Workflow', 'Portfolio', 'Pricing'];
+const NAV_LINKS: { label: string; id: string }[] = [
+  { label: 'Home', id: 'hero' },
+  { label: 'Services', id: 'services' },
+  { label: 'Workflow', id: 'why' },
+  { label: 'Portfolio', id: 'portfolio' },
+  { label: 'Pricing', id: 'cta' },
+];
+
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 const WHY_ITEMS = [
   {
@@ -104,11 +115,11 @@ export default function App() {
       {/* ── Sticky Navbar ── */}
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 md:px-12 lg:px-16 bg-black/60 backdrop-blur-md border-b border-white/[0.06]">
         <div className="flex items-center gap-10">
-          <span className="text-lg font-semibold tracking-tight text-white sm:text-xl">Extoarts</span>
+          <span onClick={() => scrollTo('hero')} className="text-lg font-semibold tracking-tight text-white sm:text-xl cursor-pointer">Extoarts</span>
           <nav className="hidden items-center gap-8 md:flex">
             {NAV_LINKS.map((link) => (
-              <a key={link} className="text-sm text-white/70 transition-colors hover:text-white cursor-pointer">
-                {link}
+              <a key={link.id} onClick={() => scrollTo(link.id)} className="text-sm text-white/70 transition-colors hover:text-white cursor-pointer">
+                {link.label}
               </a>
             ))}
           </nav>
@@ -116,6 +127,7 @@ export default function App() {
 
         <button
           data-testid="button-lets-talk-desktop"
+          onClick={() => scrollTo('cta')}
           className="hidden md:block rounded-lg bg-white px-5 py-2 text-sm font-medium text-black hover:scale-105 transition-transform"
         >
           Start a Project
@@ -140,14 +152,14 @@ export default function App() {
         <div className={`flex h-full flex-col justify-center px-8 transition-all duration-500 delay-100 ${mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <nav className="flex flex-col gap-6 mb-8">
             {NAV_LINKS.map((link) => (
-              <a key={link} onClick={() => setMobileMenuOpen(false)} className="text-3xl font-medium text-white/90 hover:text-white cursor-pointer transition-colors">
-                {link}
+              <a key={link.id} onClick={() => { scrollTo(link.id); setMobileMenuOpen(false); }} className="text-3xl font-medium text-white/90 hover:text-white cursor-pointer transition-colors">
+                {link.label}
               </a>
             ))}
           </nav>
           <button
             data-testid="button-lets-talk-mobile"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => { scrollTo('cta'); setMobileMenuOpen(false); }}
             className="mt-6 self-start rounded-full bg-white px-8 py-3.5 text-base font-medium text-black hover:scale-105 transition-transform"
           >
             Start a Project
@@ -156,7 +168,7 @@ export default function App() {
       </div>
 
       {/* ── Hero Section ── */}
-      <section className="relative h-screen w-full overflow-hidden">
+      <section id="hero" className="relative h-screen w-full overflow-hidden">
         {/* Video Background */}
         <video
           autoPlay muted loop playsInline
@@ -199,12 +211,13 @@ export default function App() {
             >
               <button
                 data-testid="button-explore-work"
+                onClick={() => scrollTo('why')}
                 className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-black hover:scale-105 transition-transform sm:px-6 sm:py-3"
               >
                 Let's Clear Things Up
                 <ArrowRight size={16} />
               </button>
-              <a className="text-sm text-white/60 hover:text-white transition-colors cursor-pointer">
+              <a onClick={() => scrollTo('why')} className="text-sm text-white/60 hover:text-white transition-colors cursor-pointer">
                 How We Work →
               </a>
             </div>
@@ -226,7 +239,7 @@ export default function App() {
       </section>
 
       {/* ── Why ExtoArts ── */}
-      <section className="px-6 py-24 md:px-12 md:py-32 lg:px-16">
+      <section id="why" className="scroll-mt-20 px-6 py-24 md:px-12 md:py-32 lg:px-16">
         <div className="mx-auto max-w-6xl">
           <p className="mb-3 text-xs uppercase tracking-widest text-white/40">Why ExtoArts</p>
           <h2 className="mb-16 max-w-xl text-3xl font-medium leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
@@ -255,10 +268,10 @@ export default function App() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <button className="rounded-lg bg-white px-6 py-2.5 text-sm font-medium text-black hover:scale-105 transition-transform">
+            <button onClick={() => scrollTo('cta')} className="rounded-lg bg-white px-6 py-2.5 text-sm font-medium text-black hover:scale-105 transition-transform">
               See Pricing
             </button>
-            <button className="rounded-lg border border-white/20 px-6 py-2.5 text-sm font-medium text-white/80 hover:border-white/40 hover:text-white transition-colors">
+            <button onClick={() => scrollTo('why')} className="rounded-lg border border-white/20 px-6 py-2.5 text-sm font-medium text-white/80 hover:border-white/40 hover:text-white transition-colors">
               How We Work
             </button>
           </div>
@@ -266,7 +279,7 @@ export default function App() {
       </section>
 
       {/* ── Services ── */}
-      <section className="border-t border-white/[0.08] bg-white/[0.02] px-6 py-24 md:px-12 md:py-32 lg:px-16">
+      <section id="services" className="scroll-mt-20 border-t border-white/[0.08] bg-white/[0.02] px-6 py-24 md:px-12 md:py-32 lg:px-16">
         <div className="mx-auto max-w-6xl">
           <p className="mb-3 text-xs uppercase tracking-widest text-white/40">Our Services</p>
           <h2 className="mb-16 text-3xl font-medium leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
@@ -291,7 +304,7 @@ export default function App() {
       </section>
 
       {/* ── Testimonials ── */}
-      <section className="border-t border-white/[0.08] px-6 py-24 md:px-12 md:py-32 lg:px-16">
+      <section id="portfolio" className="scroll-mt-20 border-t border-white/[0.08] px-6 py-24 md:px-12 md:py-32 lg:px-16">
         <div className="mx-auto max-w-6xl">
           <p className="mb-3 text-xs uppercase tracking-widest text-white/40">Our Work</p>
           <h2 className="mb-4 text-3xl font-medium leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
@@ -333,7 +346,7 @@ export default function App() {
       </section>
 
       {/* ── Final CTA ── */}
-      <section className="border-t border-white/[0.08] bg-white/[0.02] px-6 py-28 md:px-12 md:py-40 lg:px-16">
+      <section id="cta" className="scroll-mt-20 border-t border-white/[0.08] bg-white/[0.02] px-6 py-28 md:px-12 md:py-40 lg:px-16">
         <div className="mx-auto max-w-4xl">
           <p className="mb-5 text-xs uppercase tracking-widest text-white/40">Start Today</p>
           <h2 className="mb-6 text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
@@ -350,7 +363,7 @@ export default function App() {
             >
               Start a Project <ArrowRight size={15} />
             </button>
-            <a className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors cursor-pointer">
+            <a onClick={() => scrollTo('portfolio')} className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors cursor-pointer">
               View Portfolio <ArrowRight size={13} />
             </a>
           </div>
