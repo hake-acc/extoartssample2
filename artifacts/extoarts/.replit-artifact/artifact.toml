@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Extoarts Landing Page"
+version = "1.0.0"
+id = "artifacts/extoarts"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24827
+
+[services.development]
+run = "pnpm --filter @workspace/extoarts run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/extoarts", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/extoarts/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24827"
+BASE_PATH = "/"
