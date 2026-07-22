@@ -42,7 +42,12 @@ export default defineConfig(async () => {
     },
     root: path.resolve(import.meta.dirname),
     build: {
-      outDir: path.resolve(import.meta.dirname, 'dist/public'),
+      // On Vercel, output directly to the repo-root public/ so vercel.json
+      // outputDirectory: "public" resolves correctly. On Replit, use the
+      // standard dist/public path that artifact.toml's publicDir references.
+      outDir: process.env.VERCEL
+        ? path.resolve(import.meta.dirname, '..', '..', 'public')
+        : path.resolve(import.meta.dirname, 'dist/public'),
       emptyOutDir: true,
     },
     ...(port ? {
